@@ -2,7 +2,7 @@ import type { HTMLAttributes } from "react";
 
 import { cn } from "@/utils/cn";
 
-type PageProps = HTMLAttributes<HTMLDivElement>;
+type PageProps = HTMLAttributes<HTMLElement>;
 
 export function Page({
   id = "main-content",
@@ -13,8 +13,9 @@ export function Page({
   return (
     <main
       id={id}
+      tabIndex={-1}
       className={cn(
-        "min-h-screen",
+        "min-h-screen focus:outline-none",
         className
       )}
       {...props}

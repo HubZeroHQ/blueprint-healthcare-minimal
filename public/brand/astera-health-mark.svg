@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Astera Health mark</title>
+  <g fill="none" stroke="#3F665D" stroke-linecap="round" stroke-width="5">
+    <path d="M32 6v13"/>
+    <path d="M32 45v13"/>
+    <path d="M6 32h13"/>
+    <path d="M45 32h13"/>
+    <path d="m13.6 13.6 9.2 9.2"/>
+    <path d="m41.2 41.2 9.2 9.2"/>
+    <path d="m50.4 13.6-9.2 9.2"/>
+    <path d="m22.8 41.2-9.2 9.2"/>
+  </g>
+</svg>

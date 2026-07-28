@@ -16,21 +16,108 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: clip;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family:
+    "Segoe UI Variable", "Aptos", "Helvetica Neue", Arial, sans-serif;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--mineral-strong);
+  color: var(--ink);
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: 3px solid var(--evergreen);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  color: var(--evergreen);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+[data-reveal] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity var(--duration-normal) var(--ease-out),
+      transform var(--duration-normal) var(--ease-out);
+  }
+
+  [data-reveal][data-state="hidden"] {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  [data-reveal][data-state="visible"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  [data-reveal] .reveal-sequence > [data-reveal-item] {
+    transition:
+      opacity var(--duration-normal) var(--ease-out),
+      transform var(--duration-normal) var(--ease-out);
+  }
+
+  [data-reveal][data-state="hidden"]
+    .reveal-sequence
+    > [data-reveal-item] {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  [data-reveal][data-state="visible"]
+    .reveal-sequence
+    > [data-reveal-item] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  [data-reveal] .reveal-sequence > [data-reveal-item]:nth-child(2) {
+    transition-delay: 50ms;
+  }
+
+  [data-reveal] .reveal-sequence > [data-reveal-item]:nth-child(3) {
+    transition-delay: 100ms;
+  }
+
+  [data-reveal] .reveal-sequence > [data-reveal-item]:nth-child(4) {
+    transition-delay: 150ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (hover: none) {
+  a,
+  button {
+    min-height: 44px;
   }
 }

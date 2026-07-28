@@ -1,14 +1,40 @@
 import type { MetadataRoute } from "next";
 
+import { careServices, doctors, locations, resources } from "@/config/content";
+
 import { seoDefaults } from "./defaults";
 
+const staticRoutes = [
+  "",
+  "/about",
+  "/accessibility",
+  "/appointments",
+  "/care",
+  "/careers",
+  "/contact",
+  "/doctors",
+  "/insurance",
+  "/locations",
+  "/patients",
+  "/privacy",
+  "/resources",
+  "/telehealth",
+  "/terms",
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: seoDefaults.url,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+  const routes = [
+    ...staticRoutes,
+    ...careServices.map((item) => `/care/${item.slug}`),
+    ...doctors.map((item) => `/doctors/${item.slug}`),
+    ...locations.map((item) => `/locations/${item.slug}`),
+    ...resources.map((item) => `/resources/${item.slug}`),
   ];
+
+  return routes.map((route) => ({
+    url: new URL(route || "/", seoDefaults.url).toString(),
+    lastModified: new Date("2026-07-28"),
+    changeFrequency: route === "" ? "weekly" : "monthly",
+    priority: route === "" ? 1 : route.split("/").length === 2 ? 0.8 : 0.7,
+  }));
 }

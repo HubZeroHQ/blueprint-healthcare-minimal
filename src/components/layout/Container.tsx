@@ -22,7 +22,7 @@ export function Container({
   return (
     <div
       className={cn(
-        "mx-auto w-full px-6 lg:px-8",
+        "mx-auto w-full px-5 sm:px-6 lg:px-8",
         containerSizes[size],
         className
       )}

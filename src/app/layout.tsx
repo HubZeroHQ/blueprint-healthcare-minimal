@@ -4,7 +4,8 @@ import { metadata } from "@/config/metadata";
 import { AppProvider } from "@/providers/AppProvider";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { SkipLink } from "@/components/shared/SkipLink";
-import { organizationJsonLd } from "@/seo/jsonLd";
+import { SiteShell } from "@/components/layout/SiteShell";
+import { organizationJsonLd, websiteJsonLd } from "@/seo/jsonLd";
 
 export { metadata };
 
@@ -16,11 +17,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </head>
       <body>
         <SkipLink />
-        <AppProvider>{children}</AppProvider>
+        <AppProvider>
+          <SiteShell>{children}</SiteShell>
+        </AppProvider>
       </body>
     </html>
   );
