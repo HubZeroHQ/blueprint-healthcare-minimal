@@ -1,11 +1,20 @@
 "use client";
 
+import Link from "next/link";
+import { useEffect } from "react";
+
+import { logger } from "@/lib/logger";
+
 interface ErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
 }
 
-export default function Error({ reset }: ErrorProps) {
+export default function Error({ error, reset }: ErrorProps) {
+  useEffect(() => {
+    logger.error("Unhandled route error", error);
+  }, [error]);
+
   return (
     <main
       id="main-content"
@@ -19,13 +28,21 @@ export default function Error({ reset }: ErrorProps) {
       <p className="mt-6 max-w-xl text-lg leading-8 text-ink-muted">
         Try the page again. If the problem continues, return to the homepage.
       </p>
-      <button
-        type="button"
-        onClick={reset}
-        className="mt-8 w-fit rounded-[var(--radius)] bg-evergreen px-5 py-3 font-semibold text-white"
-      >
-        Try again
-      </button>
+      <div className="mt-8 flex flex-wrap items-center gap-5">
+        <button
+          type="button"
+          onClick={reset}
+          className="rounded-[var(--radius)] bg-evergreen px-5 py-3 font-semibold text-white"
+        >
+          Try again
+        </button>
+        <Link
+          href="/"
+          className="py-3 font-semibold text-evergreen underline underline-offset-4"
+        >
+          Return home
+        </Link>
+      </div>
     </main>
   );
 }

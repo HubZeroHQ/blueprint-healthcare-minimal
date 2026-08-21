@@ -2,16 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { BrandMark } from "@/components/brand/BrandMark";
 import { primaryNavigation } from "@/config/navigation";
 import { site } from "@/config/site";
+import { useDismissible } from "@/hooks/useDismissible";
 import { isActivePath } from "@/utils/navigation";
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useDismissible({
+    open,
+    onDismiss: () => setOpen(false),
+    restoreFocusTo: menuButtonRef,
+  });
 
   return (
     <header className="sticky top-0 z-[var(--z-sticky)] border-b border-line/80 bg-canvas/95 backdrop-blur-md">
@@ -58,6 +66,7 @@ export function Header() {
             Call
           </a>
           <button
+            ref={menuButtonRef}
             type="button"
             aria-expanded={open}
             aria-controls="mobile-navigation"

@@ -1,0 +1,38 @@
+:root {
+  --canvas: #f5f7f4;
+  --surface: #ffffff;
+  --mineral: #dde7e2;
+  --mineral-strong: #cbdcd4;
+  --ink: #17332f;
+  --ink-muted: #4e625e;
+  --ink-subtle: #586965;
+  --evergreen: #3f665d;
+  --evergreen-strong: #294e46;
+  --line: #cad6d1;
+  --emergency: #a43f38;
+
+  --radius: 0.5rem;
+
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-mineral: var(--mineral);
+  --color-mineral-strong: var(--mineral-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-evergreen: var(--evergreen);
+  --color-evergreen-strong: var(--evergreen-strong);
+  --color-line: var(--line);
+  --color-emergency: var(--emergency);
+}

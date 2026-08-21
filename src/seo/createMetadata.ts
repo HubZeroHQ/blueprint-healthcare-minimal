@@ -17,7 +17,7 @@ export function createMetadata({
   canonical,
   keywords = [],
 }: CreateMetadataOptions = {}): Metadata {
-  const pageTitle = title
+  const socialTitle = title
     ? `${title} | ${seoDefaults.siteName}`
     : seoDefaults.title;
 
@@ -29,9 +29,7 @@ export function createMetadata({
     : seoDefaults.url;
 
   return {
-    title: {
-      absolute: pageTitle,
-    },
+    title: title ?? { absolute: seoDefaults.title },
 
     description: pageDescription,
 
@@ -46,7 +44,7 @@ export function createMetadata({
       locale: seoDefaults.locale,
       url,
       siteName: seoDefaults.siteName,
-      title: pageTitle,
+      title: socialTitle,
       description: pageDescription,
       images: [
         {
@@ -57,7 +55,7 @@ export function createMetadata({
 
     twitter: {
       card: seoDefaults.twitterCard,
-      title: pageTitle,
+      title: socialTitle,
       description: pageDescription,
       images: [image],
     },

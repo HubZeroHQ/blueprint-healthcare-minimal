@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { careServices, doctors, locations, resources } from "@/config/content";
+import { site } from "@/config/site";
 
 import { seoDefaults } from "./defaults";
 
@@ -33,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((route) => ({
     url: new URL(route || "/", seoDefaults.url).toString(),
-    lastModified: new Date("2026-07-28"),
+    lastModified: new Date(site.contentUpdated),
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route.split("/").length === 2 ? 0.8 : 0.7,
   }));

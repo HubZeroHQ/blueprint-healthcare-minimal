@@ -1,3 +1,5 @@
+const locale = "en-US";
+
 export const site = {
   name: "Astera Health",
   shortName: "Astera",
@@ -5,7 +7,9 @@ export const site = {
   description:
     "Astera Health is a fictional, patient-centered healthcare network offering primary, specialty, urgent, and virtual care.",
   url: "https://astera-health.example",
-  locale: "en_US",
+  locale,
+  ogLocale: locale.replace("-", "_"),
+  contentUpdated: "2026-07-28",
   themeColor: "#17332f",
   icon: "/brand/favicon.svg",
   appleTouchIcon: "/brand/apple-touch-icon.png",

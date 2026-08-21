@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/design-language.css";
 
 *,
 *::before,
@@ -55,57 +56,28 @@ textarea {
   text-transform: uppercase;
 }
 
-[data-reveal] {
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] {
-    transition:
-      opacity var(--duration-normal) var(--ease-out),
-      transform var(--duration-normal) var(--ease-out);
-  }
-
-  [data-reveal][data-state="hidden"] {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-
-  [data-reveal][data-state="visible"] {
-    opacity: 1;
-    transform: translateY(0);
+    animation: reveal-rise var(--duration-normal) var(--ease-out) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
   }
 
   [data-reveal] .reveal-sequence > [data-reveal-item] {
-    transition:
-      opacity var(--duration-normal) var(--ease-out),
-      transform var(--duration-normal) var(--ease-out);
+    animation: reveal-rise var(--duration-normal) var(--ease-out) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
   }
+}
 
-  [data-reveal][data-state="hidden"]
-    .reveal-sequence
-    > [data-reveal-item] {
+@keyframes reveal-rise {
+  from {
     opacity: 0;
     transform: translateY(0.5rem);
   }
-
-  [data-reveal][data-state="visible"]
-    .reveal-sequence
-    > [data-reveal-item] {
+  to {
     opacity: 1;
     transform: translateY(0);
-  }
-
-  [data-reveal] .reveal-sequence > [data-reveal-item]:nth-child(2) {
-    transition-delay: 50ms;
-  }
-
-  [data-reveal] .reveal-sequence > [data-reveal-item]:nth-child(3) {
-    transition-delay: 100ms;
-  }
-
-  [data-reveal] .reveal-sequence > [data-reveal-item]:nth-child(4) {
-    transition-delay: 150ms;
   }
 }
 

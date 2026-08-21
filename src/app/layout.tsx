@@ -1,6 +1,7 @@
 import "./globals.css";
 
 import { metadata } from "@/config/metadata";
+import { site } from "@/config/site";
 import { AppProvider } from "@/providers/AppProvider";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { SkipLink } from "@/components/shared/SkipLink";
@@ -15,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang={site.locale}>
       <head>
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </head>

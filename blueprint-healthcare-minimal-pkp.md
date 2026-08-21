@@ -6,6 +6,8 @@
 | Package name | `blueprint-healthcare-minimal` |
 | Repository | `https://github.com/HubZeroHQ/blueprint-healthcare-minimal.git` |
 | Version | `1.0.0` |
+| Blueprint Core | `2.1.0` |
+| Blueprint Base | `2.1.0` |
 | Status | Production-ready canonical HubZero Focused Blueprint |
 | Architecture | Healthcare |
 | Design language | Minimal |
@@ -62,7 +64,7 @@ systems.
 
 ## Application architecture
 
-The application uses Next.js `16.2.12`, React `19.2.4`, TypeScript, and
+The application uses Next.js `16.3.2`, React `19.2.4`, TypeScript, and
 Tailwind CSS 4. It follows the Next.js App Router model under `src/app`.
 
 The architecture is divided into the following layers:
@@ -135,15 +137,14 @@ Client modules are limited to behavior that requires browser state:
 
 - `Header` uses `usePathname` and local state for active navigation and the
   mobile menu.
-- `Reveal` uses viewport visibility and reduced-motion state.
+- `Reveal` is a server component; CSS adds progressive scroll-driven motion.
 - `error.tsx` exposes the Next.js reset interaction.
-- `AppProvider`, `ThemeProvider`, and the motion hooks are client-compatible
-  extension mechanisms.
+- `AppProvider` and browser-state hooks are narrow client-compatible extension
+  mechanisms.
 
 There is no client-side data fetching, global application store, form state,
 authentication state, or runtime API dependency. Content remains visible in
-the server output. The reveal mechanism begins with the same state during
-server render and initial hydration, then changes only after mount.
+the server output, and Reveal does not depend on hydration or client state.
 
 ## Data model and flow
 
@@ -311,12 +312,11 @@ decorative layer.
 
 The reveal system uses:
 
-- `IntersectionObserver`;
+- CSS scroll-driven animation with a visible-content fallback;
 - an 8-pixel vertical offset;
 - opacity and transform only;
 - a 250-millisecond ease-out transition;
-- optional 50-millisecond child staggering up to the fourth item;
-- one-time reveal by default.
+- progressive enhancement without client-side visibility state.
 
 `useReducedMotion` subscribes to
 `(prefers-reduced-motion: reduce)` with `useSyncExternalStore`. Reduced-motion
@@ -840,10 +840,10 @@ semantic token set rather than expecting automatic color inversion.
 
 ## Extension seams without premature infrastructure
 
-`AppProvider` is mounted but currently transparent. `ThemeProvider` exists but
-is not mounted. These retain Blueprint Base extension points without adding
-runtime behavior. Real integrations may add consent, analytics, authentication,
-experimentation, or theme state only when requirements justify them.
+`AppProvider` is mounted but currently transparent. It retains a Base extension
+point without adding runtime behavior. Real integrations may add consent,
+analytics, authentication, or experimentation only when justified; theme
+switching remains blueprint-owned and Astera intentionally ships one theme.
 
 # Reusable Patterns
 
@@ -867,7 +867,7 @@ experimentation, or theme state only when requirements justify them.
    reviewer, image, summary, and structured sections together.
 10. **Standard/split CTA variants**: preserve content and safety language while
     varying end-of-page composition.
-11. **Motion mechanism separated from motion language**: `Reveal` exposes state;
+11. **Motion mechanism separated from motion language**: `Reveal` exposes a marker;
     global CSS owns the blueprint-specific timing and movement.
 12. **SSR-safe media preference hook**: use `useSyncExternalStore` with a stable
     server snapshot.
@@ -975,8 +975,8 @@ drifting across routes.
 
 ## `Reveal`
 
-Connects `useInView` and `useReducedMotion`, exposing `data-state` for CSS. It
-does not hard-code the visual animation.
+Renders a server-side `data-reveal` marker for progressive CSS motion. It does
+not hide content behind client state or hard-code the visual animation.
 
 ## `Breadcrumbs`
 
@@ -1099,16 +1099,15 @@ unreviewed form.
 ## Providers and dependencies
 
 `AppProvider` is currently mounted but transparent. Add providers there only
-for application-wide concerns. `ThemeProvider` is an available but unused Base
-extension point; the blueprint ships one theme.
+for application-wide concerns. Theme switching is blueprint-owned; this
+blueprint intentionally ships one theme and has no theme provider.
 
 `class-variance-authority` is installed through the Base dependency set but is
 not currently required by the Astera component implementations. Do not add
 abstraction solely to justify the dependency.
 
-Dependency overrides pin `brace-expansion`, `minimatch`, `postcss`, and `sharp`
-versions. Preserve or consciously reevaluate these pins during dependency
-upgrades.
+The Base 2.1.0 dependency baseline is used without blueprint-local security
+overrides. Report shared dependency defects to Base instead of re-pinning them.
 
 ## Verification
 
@@ -1152,12 +1151,11 @@ The same typed record can drive:
 This creates a compact but meaningful content architecture with fewer
 opportunities for drift.
 
-## Motion is expressed as data state
+## Motion is progressively enhanced from a server marker
 
-`Reveal` is not tied to Astera's animation. It emits `data-reveal` and
-`data-state`. The Minimal design language defines the actual offset, duration,
-easing, and stagger in CSS. Another blueprint could reuse the mechanism with a
-different motion language.
+`Reveal` is not tied to Astera's animation. It emits `data-reveal`; the Minimal
+design language defines the offset, duration, and easing in CSS. Content remains
+visible when scripting or scroll-driven animations are unavailable.
 
 ## Responsive comparison preserves semantics
 
@@ -1254,7 +1252,7 @@ type: HubZero Focused Blueprint
 status: production-ready
 repository: blueprint-healthcare-minimal
 technologies:
-  - Next.js 16.2.12
+  - Next.js 16.3.2
   - React 19.2.4
   - TypeScript
   - Tailwind CSS 4
