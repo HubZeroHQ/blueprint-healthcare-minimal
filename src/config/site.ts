@@ -10,7 +10,7 @@ export const site = {
   locale,
   ogLocale: locale.replace("-", "_"),
   contentUpdated: "2026-07-28",
-  themeColor: "#17332f",
+  themeColor: "#16312d",
   icon: "/brand/favicon.svg",
   appleTouchIcon: "/brand/apple-touch-icon.png",
   openGraphImage: "/brand/astera-health-og.png",

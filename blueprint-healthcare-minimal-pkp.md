@@ -5,7 +5,7 @@
 | Blueprint name | Astera Health Healthcare + Minimal Blueprint |
 | Package name | `blueprint-healthcare-minimal` |
 | Repository | `https://github.com/HubZeroHQ/blueprint-healthcare-minimal.git` |
-| Version | `1.0.0` |
+| Version | `1.1.1` |
 | Blueprint Core | `2.1.0` |
 | Blueprint Base | `2.1.0` |
 | Status | Production-ready canonical HubZero Focused Blueprint |

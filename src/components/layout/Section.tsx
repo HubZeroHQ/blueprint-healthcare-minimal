@@ -3,9 +3,9 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/utils/cn";
 
 const sectionSpacing = {
-  compact: "py-12 md:py-16",
-  default: "py-16 md:py-24 lg:py-28",
-  spacious: "py-20 md:py-32 lg:py-40",
+  compact: "py-[var(--space-section-compact)]",
+  default: "py-[var(--space-section)]",
+  spacious: "py-[var(--space-section-spacious)]",
 } as const;
 
 interface SectionProps extends HTMLAttributes<HTMLElement> {

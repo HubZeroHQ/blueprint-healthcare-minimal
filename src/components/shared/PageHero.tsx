@@ -26,22 +26,22 @@ export function PageHero({
   breadcrumbs,
 }: PageHeroProps) {
   return (
-    <section className="pb-16 pt-8 md:pb-24 md:pt-12">
+    <section className="pb-20 pt-8 md:pb-32 md:pt-14">
       <Container>
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
         <div
           className={
             image
-              ? "mt-10 grid items-center gap-12 lg:grid-cols-[0.88fr_1.12fr]"
-              : "mt-10 max-w-4xl"
+              ? "mt-10 grid items-center gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20"
+              : "mt-12 max-w-5xl"
           }
         >
           <div>
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-            <h1 className="mt-4 text-balance text-[clamp(2.8rem,6vw,5.8rem)] font-medium leading-[0.98] tracking-[-0.06em]">
+            <h1 className="mt-4 text-balance text-[clamp(3.25rem,6vw,6.4rem)] leading-[0.92] tracking-[-0.055em]">
               {title}
             </h1>
-            <p className="mt-7 max-w-[38rem] text-lg leading-8 text-ink-muted md:text-xl">
+            <p className="mt-8 max-w-[36rem] text-lg leading-8 text-ink-muted md:text-xl md:leading-9">
               {description}
             </p>
             {(primaryAction || secondaryAction) && (
@@ -61,7 +61,7 @@ export function PageHero({
           </div>
 
           {image && (
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[var(--radius)] bg-mineral">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius)] bg-mineral sm:aspect-[5/4] lg:aspect-[4/5]">
               <Image
                 src={image}
                 alt={imageAlt}

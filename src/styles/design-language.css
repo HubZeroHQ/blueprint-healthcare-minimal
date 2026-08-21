@@ -1,17 +1,21 @@
 :root {
-  --canvas: #f5f7f4;
-  --surface: #ffffff;
-  --mineral: #dde7e2;
-  --mineral-strong: #cbdcd4;
-  --ink: #17332f;
-  --ink-muted: #4e625e;
-  --ink-subtle: #586965;
-  --evergreen: #3f665d;
-  --evergreen-strong: #294e46;
-  --line: #cad6d1;
+  --canvas: #f3f6f2;
+  --surface: #fbfcfa;
+  --mineral: #e1e9e4;
+  --mineral-strong: #c9d8d0;
+  --ink: #16312d;
+  --ink-muted: #485e59;
+  --ink-subtle: #596c68;
+  --evergreen: #356158;
+  --evergreen-strong: #244b43;
+  --line: #c6d3cd;
   --emergency: #a43f38;
 
-  --radius: 0.5rem;
+  --radius: 0.375rem;
+
+  --space-section-compact: clamp(3.5rem, 6vw, 6rem);
+  --space-section: clamp(5rem, 9vw, 9rem);
+  --space-section-spacious: clamp(7rem, 13vw, 13rem);
 
   --duration-instant: 100ms;
   --duration-fast: 150ms;

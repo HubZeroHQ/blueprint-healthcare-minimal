@@ -22,11 +22,11 @@ export function Header() {
   });
 
   return (
-    <header className="sticky top-0 z-[var(--z-sticky)] border-b border-line/80 bg-canvas/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[4.5rem] max-w-[var(--container-width)] items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-[var(--z-sticky)] border-b border-line/70 bg-canvas/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[4.75rem] max-w-[var(--container-width)] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12 xl:px-16">
         <BrandMark />
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
           {primaryNavigation.map((item) => {
             const active = isActivePath(pathname, item.href);
 
@@ -35,7 +35,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className="relative py-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-1 aria-[current=page]:after:h-px aria-[current=page]:after:bg-evergreen"
+                className="relative py-2 text-[0.8125rem] font-semibold text-ink-muted transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-1 aria-[current=page]:after:h-px aria-[current=page]:after:bg-evergreen"
               >
                 {item.label}
               </Link>
@@ -46,13 +46,13 @@ export function Header() {
         <div className="hidden items-center gap-4 lg:flex">
           <a
             href={site.contact.phoneHref}
-            className="text-sm font-medium text-ink-muted hover:text-ink"
+            className="text-[0.8125rem] font-semibold text-ink-muted hover:text-ink"
           >
             {site.contact.phone}
           </a>
           <Link
             href="/appointments"
-            className="rounded-[var(--radius)] bg-evergreen px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-evergreen-strong"
+            className="rounded-[var(--radius)] bg-evergreen px-4 py-3 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-evergreen-strong active:translate-y-px"
           >
             Book an appointment
           </Link>

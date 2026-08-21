@@ -35,33 +35,32 @@ export const metadata = createMetadata({
 export default function HomePage() {
   return (
     <Page>
-      <section className="pb-16 pt-7 md:pb-24 md:pt-10">
+      <section className="pb-20 pt-8 md:pb-28 md:pt-12">
         <Container>
-          <div className="grid min-h-[calc(100dvh-7rem)] items-center gap-10 lg:grid-cols-[0.92fr_1.08fr]">
-            <div className="py-8 lg:py-12">
-              <h1 className="max-w-[12ch] text-balance text-[clamp(3.2rem,6.1vw,6.25rem)] font-medium leading-[0.94] tracking-[-0.065em]">
+          <div className="grid min-h-[calc(100dvh-8rem)] content-center gap-10 lg:grid-cols-12 lg:gap-x-10">
+            <div className="lg:col-span-9 lg:py-6">
+              <h1 className="max-w-[14ch] text-balance text-[clamp(4rem,7.6vw,8rem)] leading-[0.86] tracking-[-0.065em]">
                 Care that meets you clearly.
               </h1>
-              <p className="mt-7 max-w-lg text-lg leading-8 text-ink-muted md:text-xl">
+            </div>
+            <div className="flex flex-col justify-end lg:col-span-3 lg:pb-8">
+              <p className="max-w-md text-lg leading-8 text-ink-muted md:text-xl">
                 Primary, specialty, and virtual care designed around real life.
               </p>
-              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center">
                 <ButtonLink href="/care">Find care</ButtonLink>
-                <ButtonLink href="/doctors" variant="secondary">
+                <ButtonLink href="/doctors" variant="text">
                   Find a doctor
-                </ButtonLink>
-                <ButtonLink href="/appointments" variant="text">
-                  Book an appointment
                 </ButtonLink>
               </div>
             </div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius)] bg-mineral sm:aspect-[5/4] lg:aspect-[4/5] xl:aspect-[5/4]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius)] bg-mineral sm:aspect-[16/9] lg:col-span-10 lg:col-start-3 lg:aspect-[16/7]">
               <Image
                 src="/images/astera-hero.webp"
                 alt="A physician listening during a patient consultation"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 55vw"
+                sizes="(max-width: 1024px) 100vw, 84vw"
                 className="object-cover"
               />
             </div>
